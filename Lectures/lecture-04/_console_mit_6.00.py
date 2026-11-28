@@ -3,6 +3,7 @@
 
 # sqrt is a function that takes a number and returns its square root.
 def sqrt(x):
+    # Description of the function and its parameters.
     """
     Return the square root of x.
     """
@@ -27,22 +28,21 @@ def sqrt(x):
 
 
 # x in that function it another scope  in this module from previous examples.
-def function_two(x, y):
+def f(x):
     """ Local Binds Does not effect the global binds. 
     """
-    pass
+    y = x + 1
+    return y
 
 
-# not implemented yet
-def function_three(name):
-    """Incomplete function example 3.
-
-    Add the algorithm later.
+# puzzle to find pigs and chicken mit_6.00
+def solve(name):
+    """function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs.
     """
-    pass
+    
 
 # not implemented yet
-def function_four(numbers):
+def barnYard(numbers):
     """Incomplete function example 4.
 
     This function is intentionally blank.
