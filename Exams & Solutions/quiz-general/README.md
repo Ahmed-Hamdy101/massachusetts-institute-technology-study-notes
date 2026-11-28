@@ -14,7 +14,7 @@ False.
 
 ### Why false?
 
-Constant time means the runtime does not depend on the size of the input. In big-O notation, this is $O(1)$.
+Constant time means the runtime does not depend on the size of the input. In big-O notation, this is O(1).
 
 A program can still use only simple primitives and still not be constant time. For example, recursion uses function calls and conditionals, but if it calls itself repeatedly, the runtime may grow with the input size.
 
@@ -103,11 +103,11 @@ Because with those same primitives, you can still build:
 
 and then the runtime can become:
 
-- $O(1)$
-- $O(\log n)$
-- $O(n)$
-- $O(n^2)$
-- etc.
+- O(1)
+- O(\log n)
+- O(n)
+- O(n^2)
+
 
 So the right conclusion is:
 
