@@ -38,7 +38,7 @@ python _console_mit_6.00.py
 
 False.
 
-Constant time means the runtime does not depend on the input size, so it is $O(1)$. A program can use only simple primitives and still not be constant time because recursion and loops can repeat many times depending on the input.
+Constant time means the runtime does not depend on the input size, so it is $O(1). A program can use only simple primitives and still not be constant time because recursion and loops can repeat many times depending on the input.
 
 Example:
 
