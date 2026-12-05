@@ -61,3 +61,34 @@ This uses only function calls, conditionals, and assignment, but it is not const
 ### Memory phrase
 
 "Recursion is not constant time unless the number of calls is fixed; without a base case, it can be infinite."
+
+## Barnyard puzzle example
+
+The `solve(numHeads, numLegs)` function checks every possible number of chickens:
+
+```python
+for numChickens in range(0, numHeads + 1):
+    numPigs = numHeads - numChickens
+    totalLegs = 2 * numChickens + 4 * numPigs
+
+    if totalLegs == numLegs:
+        print("Number of chickens:", numChickens)
+        print("Number of pigs:", numPigs)
+        return
+```
+
+- `numHeads` is the total number of animals.
+- `numLegs` is the target number of legs.
+- `numChickens` is the candidate number of chickens currently being tested.
+- `numPigs` is the remaining number of heads after assigning the chickens.
+- `totalLegs` adds 2 legs for every chicken and 4 legs for every pig.
+
+The `+ 1` in `range(0, numHeads + 1)` includes `numHeads` itself as a possible value. For example, `range(0, 21)` produces `0` through `20`—it does not include `21`.
+
+For example, if `numHeads` is `20` and `numChickens` is `20`, then:
+
+```text
+numPigs = 20 - 20 = 0
+```
+
+This represents a valid possibility: 20 chickens and no pigs.
