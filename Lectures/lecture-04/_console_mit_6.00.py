@@ -36,15 +36,36 @@ def f(x):
 
 
 # puzzle to find pigs and chicken mit_6.00
-def solve(name):
-    """function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs.
-    """
+def solve(numHeads, numLegs):
+    # Iterate through all possible numbers of chickens from 0 to the total number of heads.
+    for numChickens in range(numHeads + 1):
+        # Calculate the number of pigs based on the number of heads and chickens.
+        numPigs = numHeads - numChickens
+        # Calculate the total number of legs based on the number of chickens and pigs.
+        totalLegs = 2 * numChickens + 4 * numPigs
+        # Check if the total number of legs matches the expected number of legs.
+        if totalLegs == numLegs:
+            return numChickens, numPigs
+
+    return None
+
+# execute the function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs.
+def barnYard():
+    """ function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs. """
+    # Prompt the user to enter the number of heads and legs.
+    heads = int(input('Enter number of heads: '))
+    legs = int(input('Enter number of legs: '))
+    # Call the solve function to find the number of chickens and pigs based on the input values.
+    solution = solve(heads, legs)
+    # Check if a solution was found and print the results.
+    if solution is not None:
+        chickens, pigs = solution
+        print("Number of chickens:", chickens)
+        print("Number of pigs:", pigs)
+    else:
+        print("No solution found.")
     
 
-# not implemented yet
-def barnYard(numbers):
-    """Incomplete function example 4.
 
-    This function is intentionally blank.
-    """
-    pass
+
+barnYard()
