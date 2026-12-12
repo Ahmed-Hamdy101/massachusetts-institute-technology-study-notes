@@ -64,8 +64,37 @@ def barnYard():
         print("Number of pigs:", pigs)
     else:
         print("No solution found.")
-    
 
-
-
+# test the function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs.
 barnYard()
+
+
+# test the revised function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs.
+def barnYard_1():
+    """"" function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs. """
+    heads =int(input('Enter number of heads: '))
+    legs =int(input('Enter number of legs: '))
+    solution = solve_1(heads, legs)
+    if solution is not None:
+        chickens, pigs, spiders = solution
+        print("Number of chickens:", chickens)
+        print("Number of pigs:", pigs)
+        print("Number of spiders:", spiders)
+    else:
+        print("No solution found.")
+
+def solve_1(numHeads, numLegs):
+    """"" function to solve the puzzle of how many pigs and chickens are in a barnyard given the total number of heads and legs. """
+    # Iterate through all possible numbers of spiders from 0 to the total number of heads. 
+    for numSpiders in range( numHeads + 1):
+        # Iterate through all possible numbers of chickens from 0 to the total number of heads minus the number of spiders.
+        for numChickens in range( numHeads - numSpiders + 1):
+            numPigs = numHeads - numChickens - numSpiders
+            totalLegs = 2 * numChickens + 4 * numPigs + 8 * numSpiders
+            if totalLegs == numLegs:
+                return numChickens, numPigs, numSpiders
+    return None
+
+
+# test the function to solve the puzzle of how many pigs, chickens, and spiders are in a barnyard given the total number of heads and legs.
+barnYard_1()
